@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>배경화면 벤치마킹</title>
+<meta name="description" content="여러 배경화면 사이트의 이미지를 한 화면에 모아 보고 메모하는 참고용 웹앱">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>배경화면 벤치마킹</h1>
+    <button id="sync" class="sync" type="button">이 기기에만 저장</button>
+    <button id="add" class="main" type="button">이미지 담기</button>
+  </div>
+  <nav id="tabs" aria-label="보기">
+    <a href="#all">전체</a><a href="#wallhaven">Wallhaven</a><a href="#unsplash">Unsplash</a><a href="#saved">담은 이미지 <b id="count">0</b></a>
+  </nav>
+  <div id="filters" class="filters"></div>
+</header>
+<main>
+  <div id="note" class="note" hidden></div>
+  <div id="grid" class="grid"></div>
+  <div id="more" aria-hidden="true"></div>
+</main>
+<footer>
+  <p>직접 담는 사이트</p>
+  <div class="sites"></div>
+  <small>혼자 보는 참고용이에요. 이미지의 권리는 원작자에게 있으니 갤러리에 그대로 올리지 마세요.</small>
+</footer>
+
+<dialog id="view" aria-label="이미지 자세히">
+  <div class="stage"><img id="vimg" alt=""><p id="vmsg" hidden></p>
+    <button class="nav prev" id="prev" type="button" aria-label="이전 이미지">‹</button>
+    <button class="nav next" id="next" type="button" aria-label="다음 이미지">›</button>
+  </div>
+  <form id="vform" class="panel">
+    <div class="row"><strong id="vsite"></strong><button type="button" class="x" id="vclose" aria-label="닫기">×</button></div>
+    <p id="vinfo" class="info"></p>
+    <a id="vlink" target="_blank" rel="noopener noreferrer">원본 페이지 열기</a>
+    <fieldset><legend>주제</legend><div id="themes" class="chips"></div></fieldset>
+    <label>왜 좋은가요?<textarea id="memo" rows="4" placeholder="예: 정면 시선이 강하고, 위쪽이 비어 있어 시계가 잘 보임"></textarea></label>
+    <label>참고할 시리즈<input id="series" list="serieslist" autocomplete="off" placeholder="예: 맹수 매크로"></label>
+    <datalist id="serieslist"></datalist>
+    <label>원본 페이지 주소<input id="page" type="url" inputmode="url" autocomplete="off" placeholder="https://"></label>
+    <div class="row"><button class="main" id="vsave" type="submit">담기</button><button type="button" class="plain" id="vdel">삭제</button></div>
+  </form>
+</dialog>
+
+<dialog id="adder" class="small" aria-label="이미지 담기">
+  <form id="aform">
+    <div class="row"><h2>이미지 담기</h2><button type="button" class="x" data-close aria-label="닫기">×</button></div>
+    <div class="sites"></div>
+    <p>사이트에서 이미지를 <b>끌어다 놓거나</b>, 이미지를 오른쪽 클릭해 복사한 뒤 <b>Ctrl+V</b>를 누르세요. 이 창을 열지 않아도 됩니다.</p>
+    <label class="file">사진·캡처 고르기<input id="file" type="file" accept="image/*" multiple></label>
+    <label>또는 주소 붙여넣기<input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://"></label>
+    <button class="main" type="submit">주소로 담기</button>
+  </form>
+</dialog>
+
+<dialog id="settings" class="small" aria-label="설정">
+  <form id="sform">
+    <div class="row"><h2>설정</h2><button type="button" class="x" data-close aria-label="닫기">×</button></div>
+    <h3>구글 드라이브</h3>
+    <p id="dstate"></p>
+    <div class="row"><button type="button" class="main" id="dgo">드라이브 연결</button><button type="button" class="plain" id="doff">연결 끊기</button></div>
+    <h3>Unsplash 키</h3>
+    <p><a href="https://unsplash.com/oauth/applications" target="_blank" rel="noopener noreferrer">Unsplash 개발자 페이지</a>에서 앱을 만들고 Access Key를 넣으세요. 이 기기에만 저장되고 드라이브로 올라가지 않아요.</p>
+    <label>Access Key<input id="ukey" type="password" autocomplete="off"></label>
+    <button class="main" type="submit">키 저장</button>
+  </form>
+</dialog>
+
+<div id="drop" hidden>여기에 놓으면 담깁니다</div>
+<div id="toast" role="status" hidden></div>
+<script src="data/wallhaven.js"></script>
+<script src="store.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
