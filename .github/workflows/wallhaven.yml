@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -19,3 +20,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/wallhaven.js
           git diff --cached --quiet || (git commit -m "Wallhaven 목록 갱신" && git push)
+      # Actions가 올린 커밋은 Pages를 자동으로 다시 만들지 않아서 직접 요청해요
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
